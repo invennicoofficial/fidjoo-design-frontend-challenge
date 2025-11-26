@@ -1,48 +1,40 @@
-import { Tabs } from "expo-router";
-import React from "react";
+import { StyleSheet } from "react-native";
+import { Tabs, TabList, TabTrigger, TabSlot } from "expo-router/ui";
+import { CustomTabButton } from "@/components/common/CustomTabsButton";
 
-import { CustomLightTheme, CustomDarkTheme } from "@/constants/theme";
-import { useColorScheme } from "@/hooks/use-color-scheme";
-import { House, Paintbrush, Book } from "lucide-react-native";
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  const theme = colorScheme === "dark" ? CustomDarkTheme : CustomLightTheme;
-
+export default function Layout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: theme.colors.primary,
-        headerShown: false,
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Home",
-          tabBarIcon: ({ color }: { color: string }) => (
-            <House size={28} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="creation"
-        options={{
-          title: "Creation",
-          tabBarIcon: ({ color }: { color: string }) => (
-            <Paintbrush size={28} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="story"
-        options={{
-          title: "Story",
-          tabBarIcon: ({ color }: { color: string }) => (
-            <Book size={28} color={color} />
-          ),
-        }}
-      />
+    <Tabs>
+      <TabSlot />
+      <TabList style={styles.tabList}>
+        <TabTrigger name="home" href="/" asChild>
+          <CustomTabButton icon="home">Home</CustomTabButton>
+        </TabTrigger>
+        <TabTrigger name="add" href="/creation" asChild>
+          <CustomTabButton icon="add"></CustomTabButton>
+        </TabTrigger>
+        <TabTrigger name="book" href="/story" asChild>
+          <CustomTabButton icon="book"></CustomTabButton>
+        </TabTrigger>
+      </TabList>
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tabList: {
+    display: "flex",
+    position: "absolute",
+    bottom: 32,
+    left: "25%",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "seagreen",
+    borderRadius: 100,
+    backgroundColor: "white",
+    // width: "100%",
+    marginHorizontal: "auto",
+    padding: 8,
+  },
+});

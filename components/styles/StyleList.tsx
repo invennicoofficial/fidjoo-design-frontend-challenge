@@ -27,21 +27,13 @@ export default function ChooseStyleListScreen({
     onStylesListelect?.(worldId);
   };
 
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: theme.colors.background,
-      position: "relative",
-    },
-    scrollContent: {
-      paddingBottom: 40,
-    },
-  });
-
   return (
-    <View style={styles.container}>
-      {/* <Header onBackPress={onBackPress} credits={credits} />
-      <ProgressIndicator totalSteps={4} currentStep={1} /> */}
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    >
+      <Text style={[styles.header, { color: theme.colors.text }]}>
+        Pick Your Style
+      </Text>
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -80,3 +72,21 @@ export default function ChooseStyleListScreen({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+
+    position: "relative",
+  },
+  scrollContent: {
+    paddingBottom: 40,
+  },
+  header: {
+    fontSize: 22,
+    fontWeight: "700",
+    fontFamily: "Raleway-SemiBold",
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+  },
+});

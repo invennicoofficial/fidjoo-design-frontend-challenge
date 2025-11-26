@@ -93,6 +93,7 @@ export default function HeroCard({
       marginRight: 16,
       borderRadius: 24,
       overflow: "hidden",
+      position: "relative",
     },
     card: {
       flex: 1,
@@ -117,6 +118,7 @@ export default function HeroCard({
       width: "100%",
       height: "100%",
       resizeMode: "cover",
+      position: "absolute",
     },
     nameContainer: {
       flex: 0.25,

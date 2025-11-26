@@ -1,0 +1,58 @@
+import * as React from "react";
+import { Pressable, View, Text, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { TabTriggerSlotProps } from "expo-router/ui";
+
+interface CustomTabButtonProps
+  extends React.PropsWithChildren,
+    TabTriggerSlotProps {
+  icon: keyof typeof Ionicons.glyphMap;
+}
+
+export const CustomTabButton = React.forwardRef<View, CustomTabButtonProps>(
+  (props, ref) => {
+    return (
+      <Pressable
+        ref={ref}
+        {...props}
+        style={[styles.button, props.isFocused && styles.focusedButton]}
+      >
+        <Ionicons
+          name={props.icon}
+          size={24}
+          color={props.isFocused ? "#000" : "#49AAFF"}
+        />
+        {/* <Text style={[styles.text, props.isFocused && styles.focusedText]}>
+          {props.children}
+        </Text> */}
+      </Pressable>
+    );
+  }
+);
+
+CustomTabButton.displayName = "CustomTabButton";
+
+const styles = StyleSheet.create({
+  button: {
+    width: 65,
+    height: 65,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 32.5,
+    backgroundColor: "#fff",
+  },
+  focusedButton: {
+    backgroundColor: "#49AAFF",
+  },
+  focusedText: {
+    color: "#000",
+    fontSize: 12,
+    fontWeight: "500",
+  },
+  text: {
+    color: "#49AAFF",
+    fontSize: 12,
+    marginTop: 4,
+    fontWeight: "500",
+  },
+});

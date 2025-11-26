@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 
@@ -18,7 +19,6 @@ export default function MakeAdenture({
   subtitle = "magical adventure",
   backgroundColor = "transparent",
   borderColor = "#00a8ff",
-  accentColor = "#00d4ff",
   textColor = "#e8d700",
   subtitleColor = "#e8d700",
 }: MakeAdentureProps) {
@@ -34,9 +34,11 @@ export default function MakeAdenture({
         },
       ]}
     >
-      <View style={[styles.buttonContainer, { backgroundColor: accentColor }]}>
-        <Text style={[styles.plusIcon, { color: "white" }]}>+</Text>
-      </View>
+      <Image
+        source={require("@/assets/animations/new_adventure.svg")}
+        contentFit="contain"
+        style={styles.plusIcon}
+      />
 
       <Text style={[styles.title, { color: textColor }]}>{title}</Text>
       <Text style={[styles.subtitle, { color: subtitleColor }]}>
@@ -49,6 +51,7 @@ export default function MakeAdenture({
 const styles = StyleSheet.create({
   container: {
     width: "90%",
+    height: 190,
     alignSelf: "center",
     paddingVertical: 40,
     paddingHorizontal: 30,
@@ -58,21 +61,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 16,
   },
-  buttonContainer: {
+
+  plusIcon: {
     width: 80,
     height: 80,
-    borderRadius: 24,
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  plusIcon: {
-    fontSize: 48,
-    fontWeight: "300",
   },
   title: {
     fontSize: 18,

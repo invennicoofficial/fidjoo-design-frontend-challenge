@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useAppTheme } from "@/hooks/use-theme-color";
 import data from "@/assets/data/choices.json";
-import { useGlobalSearchParams } from "expo-router";
+import { router, useGlobalSearchParams } from "expo-router";
 import { HeroCarousel } from "./HeroCarousel";
+import { Button } from "../Button";
 
 export default function HeroLists() {
   const theme = useAppTheme();
@@ -56,6 +57,29 @@ export default function HeroLists() {
         selectedHeroId={selectedHero}
         onHeroSelect={setSelectedHero}
       />
+
+      <View
+        style={{
+          position: "absolute",
+          left: 20,
+          bottom: 40,
+          right: 20,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Button
+          onPress={() => {
+            router.push(`/books/${selectedHero}`);
+          }}
+          style={{
+            padding: 8,
+            borderRadius: 50,
+            width: 300,
+          }}
+          title="Next"
+        />
+      </View>
     </View>
   );
 }

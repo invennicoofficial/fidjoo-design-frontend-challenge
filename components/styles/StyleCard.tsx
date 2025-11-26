@@ -32,12 +32,15 @@ export default function StyleCard({
     imageContainer: {
       width: "100%",
       height: 140,
-      borderRadius: 12,
+      borderRadius: 8,
       overflow: "hidden",
     },
     image: {
       width: "100%",
       height: "100%",
+      borderWidth: 0.8,
+      borderColor: theme.colors.primary,
+      borderRadius: 8,
     },
     titleContainer: {
       paddingVertical: 12,
@@ -87,9 +90,12 @@ export default function StyleCard({
     >
       <View style={styles.imageContainer}>
         <Image
-          source={{ uri: image }}
+          // TODO: add default image because sometimes the image is not loaded
+          // source={{ uri: image || "https://placehold.co/400x300" }}
+          source={{
+            uri: "https://lvotwwcviiizjbfqxbsn.supabase.co/storage/v1/object/public/book-images/cefbde3c-30e5-43a4-b011-b0ea947d3ea2_862572c0-df66-4002-a1f4-4be54b0945d3_pagecover_cover_20251031_203705_339912.png",
+          }}
           style={styles.image}
-          onError={(e) => {}}
         />
         {isSelected && (
           <View style={styles.selectionIndicator}>

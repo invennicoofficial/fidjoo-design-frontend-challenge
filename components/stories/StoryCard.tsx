@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, Image, StyleSheet, Pressable } from "react-native";
 import { useAppTheme } from "@/hooks/use-theme-color";
+import { useTheme } from "@react-navigation/native";
+import { AppTheme } from "@/constants/theme";
 
 interface StoryCardProps {
   id: string;
@@ -9,12 +11,15 @@ interface StoryCardProps {
   onPress?: () => void;
 }
 
+const DUMMY_IMAGE = "https://via.placeholder.com/180x180?text=Story+Image";
+
 export default function StoryCard({
   title,
   imageUrl,
   onPress,
 }: StoryCardProps) {
-  const theme = useAppTheme();
+  const theme = useTheme() as AppTheme;
+  const [imageError, setImageError] = useState(false);
 
   const styles = StyleSheet.create({
     card: {
@@ -36,13 +41,31 @@ export default function StoryCard({
       flex: 1,
       overflow: "hidden",
       padding: 8,
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: theme.colors.background,
     },
     image: {
       width: "100%",
       height: "100%",
+      borderWidth: 0.8,
+      borderColor: theme.colors.primary,
+      borderRadius: 8,
+    },
+    placeholderContainer: {
+      width: "100%",
+      height: "100%",
+      borderRadius: 8,
       borderWidth: 0.5,
       borderColor: theme.colors.border,
-      borderRadius: 8,
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: "rgba(77, 168, 255, 0.1)",
+    },
+    placeholderText: {
+      color: theme.colors.primary,
+      fontSize: 32,
+      fontWeight: "300",
     },
     titleContainer: {
       paddingVertical: 12,
@@ -58,6 +81,8 @@ export default function StoryCard({
     },
   });
 
+  const displayImageUrl = imageError || !imageUrl ? DUMMY_IMAGE : imageUrl;
+
   return (
     <Pressable
       onPress={onPress}
@@ -70,7 +95,17 @@ export default function StoryCard({
       ]}
     >
       <View style={styles.imageContainer}>
-        <Image source={{ uri: imageUrl }} style={styles.image} />
+        {imageError || !imageUrl ? (
+          <View style={styles.placeholderContainer}>
+            <Text style={styles.placeholderText}>📖</Text>
+          </View>
+        ) : (
+          <Image
+            source={{ uri: displayImageUrl }}
+            style={styles.image}
+            onError={() => setImageError(true)}
+          />
+        )}
       </View>
       <View style={styles.titleContainer}>
         <Text style={styles.title}>{title}</Text>

@@ -1,17 +1,17 @@
-import { StatusBar } from "react-native";
 import React from "react";
 import MakeAdenture from "@/components/home/MakeAdeventure";
 import { ThemedView } from "@/components/ThemedView";
 import WelcomeHeader from "@/components/home/Welcome";
-import { useAppTheme } from "@/hooks/use-theme-color";
 import StoriesList from "@/components/stories/StoryList";
 import stories from "@/assets/data/book.json";
 import { Story } from "@/interfaces/stories";
 import { useRouter } from "expo-router";
 import SpaceTop from "@/components/common/SpaceTop";
+import { useTheme } from "@react-navigation/native";
+import { AppTheme } from "@/constants/theme";
 
 export default function HomeScreen() {
-  const theme = useAppTheme();
+  const theme = useTheme() as AppTheme;
 
   const router = useRouter();
 
@@ -36,8 +36,8 @@ export default function HomeScreen() {
 
       <StoriesList
         stories={[...stories] as Story[]}
-        onStoryPress={(id: string) => router.push(`/stories/${id}`)}
-        onViewAll={() => router.push("/stories/index")}
+        onStoryPress={(id: string) => router.push(`/books/${id}`)}
+        onViewAll={() => router.push("/books/my-stories")}
       />
     </ThemedView>
   );

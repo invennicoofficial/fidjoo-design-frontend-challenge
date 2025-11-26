@@ -24,7 +24,8 @@
       "favicon": "./assets/images/mascotte/blue/blue.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true,

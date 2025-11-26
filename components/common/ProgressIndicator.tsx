@@ -25,16 +25,14 @@ function StepIndicatorDot({
     dot: {
       width: size,
       height: size,
+      margin: 0,
+      padding: 0,
       borderRadius: size / 2,
       backgroundColor: getBackgroundColor(),
       justifyContent: "center",
       alignItems: "center",
       shadowColor:
         isActive || isCompleted ? theme.colors.tertiary : "transparent",
-      shadowOffset: { width: 0, height: 0 },
-      shadowOpacity: isActive || isCompleted ? 0.4 : 0,
-      shadowRadius: isActive || isCompleted ? 6 : 0,
-      elevation: isActive || isCompleted ? 8 : 0,
     },
     checkmark: {
       fontSize: size * 0.5,
@@ -73,7 +71,8 @@ function ConnectionLine({ isActive, isCompleted }: ConnectionLineProps) {
       flex: 1,
       height: 3,
       backgroundColor: getLineColor(),
-      marginHorizontal: 4,
+      margin: 0,
+      // marginHorizontal: 4,
     },
   });
 

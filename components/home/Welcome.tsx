@@ -1,8 +1,9 @@
 import React from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
 import { useAppTheme } from "@/hooks/use-theme-color";
 import child from "@/assets/data/child.json";
 import avatars from "@/assets/data/avatars.json";
+import { Image } from "expo-image";
 
 interface WelcomeHeaderProps {
   idx: number;
@@ -19,26 +20,22 @@ export default function WelcomeHeader({
   const theme = useAppTheme();
 
   const avatar = avatars.find((av) => Number(av.idx) === Number(id));
-
   const profile = child.find((ch) => Number(ch.idx) === Number(id));
 
   return (
     <View style={styles.container}>
-      {/* Top row: Avatar and Credits */}
       <View style={styles.topRow}>
-        {/* Avatar */}
         <Image
           source={{ uri: avatar?.url }}
           style={[
             styles.avatar,
             {
-              borderColor: theme.colors.tertiary,
+              borderColor: theme.colors.text,
               shadowColor: theme.colors.tertiary,
             },
           ]}
         />
 
-        {/* Credits Badge */}
         <View
           style={[
             styles.creditsBadge,
@@ -61,9 +58,13 @@ export default function WelcomeHeader({
           <Text style={[styles.welcomeTitle, { color: theme.colors.text }]}>
             Welcome {profile?.first_name}
           </Text>
-          <Text style={{ fontSize: 32, marginLeft: 8 }}>👋</Text>
+          <Image
+            source={require("@/assets/animations/handwave2.svg")}
+            contentFit="contain"
+            style={styles.handwave}
+          />
         </View>
-        <Text style={[styles.subtitle, { color: theme.colors.border }]}>
+        <Text style={[styles.subtitle, { color: theme.colors.text }]}>
           {subtitle}
         </Text>
       </View>
@@ -124,5 +125,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "500",
     fontFamily: "Raleway-Medium",
+  },
+  handwave: {
+    width: 34,
+    height: 34,
+    marginLeft: 8,
   },
 });
